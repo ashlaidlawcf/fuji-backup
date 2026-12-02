@@ -6,6 +6,7 @@ import FujiBackupCore
 /// FUJIBACKUP_SNAPSHOT=<file.png> saves the window as a picture and quits;
 /// FUJIBACKUP_DEMO_FROM=<folder> uses copies of the backups in that folder;
 /// FUJIBACKUP_CHECK=recipes saves the window showing the newest backup's recipes to FUJIBACKUP_SNAPSHOT and quits;
+/// FUJIBACKUP_CHECK=edit does the same with C1 open for editing;
 /// FUJIBACKUP_CHECK=notice shows a message alert and reports whether it appeared, and quits;
 /// FUJIBACKUP_CHECK=delete-prompt asks to delete the newest backup, prints whether a confirmation sheet appeared, and quits;
 /// FUJIBACKUP_CHECK=restore-prompt asks to restore the newest backup, prints whether a confirmation sheet appeared, and quits.
@@ -46,7 +47,7 @@ enum DebugSnapshot {
     static func takeIfRequested() async {
         if env["FUJIBACKUP_CHECK"] == "restore-prompt" { await checkRestorePrompt() }
         if env["FUJIBACKUP_CHECK"] == "delete-prompt" { await checkDeletePrompt() }
-        if env["FUJIBACKUP_CHECK"] == "recipes" { await snapshotRecipes() }
+        if ["recipes", "edit"].contains(env["FUJIBACKUP_CHECK"]) { await snapshotRecipes() }
         if env["FUJIBACKUP_CHECK"] == "notice" { await checkNotice() }
         guard let path = env["FUJIBACKUP_SNAPSHOT"] else { return }
         guard let window = NSApp.windows.first(where: \.isVisible) else { exit(1) }

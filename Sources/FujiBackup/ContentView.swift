@@ -115,8 +115,8 @@ private struct CameraHeader: View {
                 .font(.callout)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(14)
-                .background(.background, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(.separator))
+                .background(.background, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(.separator))
                 .padding(.horizontal, 20)
                 .padding(.bottom, 16)
                 .background(.background.secondary)
@@ -225,7 +225,7 @@ private struct BackupList: View {
                     Button("Move to Trash…", role: .destructive) { model.askToDelete(item) }
                 }
             } primaryAction: { ids in
-                model.viewing = item(ids)          // double-click or Return
+                if model.viewing == nil { model.viewing = item(ids) }          // double-click or Return
             }
         }
     }
@@ -288,7 +288,7 @@ private struct BackupRow: View {
     }()
 
     private var details: String {
-        [item.model, item.firmware.map { "Firmware \($0)" }, item.size.formatted(.byteCount(style: .file))]
+        [BackupName.isEdited(item.url.lastPathComponent) ? "Edited" : nil, item.model, item.firmware.map { "Firmware \($0)" }, item.size.formatted(.byteCount(style: .file))]
             .compactMap { $0 }.joined(separator: " · ")
     }
 }
@@ -304,12 +304,13 @@ private struct RecipesPanel: View {
             ZStack {
                 Color.black.opacity(0.22)
                     .ignoresSafeArea()
-                    .onTapGesture { model.viewing = nil }
-                RecipesView(item: item) { model.viewing = nil }
+                    .onTapGesture { if !model.hasUnsavedRecipes { model.viewing = nil } }
+                RecipesView(model: model, item: item) { model.viewing = nil }
+                    .id(item.id)
                     .frame(maxWidth: 680, maxHeight: 720)
-                    .background(.background, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(.separator.opacity(0.6)))
+                    .background(.background, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(.separator.opacity(0.6)))
                     .shadow(color: .black.opacity(0.25), radius: 24, y: 8)
                     .padding(20)
                     .accessibilityAddTraits(.isModal)

@@ -20,10 +20,10 @@ struct FlatButtonStyle: ButtonStyle {
             configuration.label
                 .font(.body.weight(prominent ? .semibold : .medium))
                 .foregroundStyle(prominent ? AnyShapeStyle(.white) : AnyShapeStyle(.tint))
-                .padding(.horizontal, 12)
+                .padding(.horizontal, 14)
                 .padding(.vertical, 6)
-                .background(background, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-                .contentShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .background(background, in: Capsule())
+                .contentShape(Capsule())
                 .opacity(enabled ? 1 : 0.4)
                 .onHover { hovering = $0 }
                 .animation(.easeOut(duration: 0.12), value: hovering)
@@ -59,9 +59,9 @@ struct FlatIconButtonStyle: ButtonStyle {
                 .labelStyle(.iconOnly)
                 .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(hovering && enabled ? color : .secondary)
-                .frame(width: 28, height: 26)
+                .frame(width: 28, height: 28)
                 .background(color.opacity(configuration.isPressed ? 0.2 : hovering && enabled ? 0.1 : 0),
-                            in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                            in: Circle())
                 .contentShape(Rectangle())
                 .opacity(enabled ? 1 : 0.35)
                 .onHover { hovering = $0 }

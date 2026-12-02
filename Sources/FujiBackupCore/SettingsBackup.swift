@@ -57,11 +57,11 @@ public enum BackupError: Error, Equatable, LocalizedError {
 
 /// Backup file names: "X-T3 5.11 2026-11-21 143012.dat". The firmware in the name is what the restore check uses.
 public enum BackupName {
-    public static func make(model: String, firmware: String, date: Date) -> String {
+    public static func make(model: String, firmware: String, date: Date, edited: Bool = false) -> String {
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
         f.dateFormat = "yyyy-MM-dd HHmmss"
-        return "\(safe(model)) \(safe(firmware)) \(f.string(from: date)).dat"
+        return "\(safe(model)) \(edited ? "Edited " : "")\(safe(firmware)) \(f.string(from: date)).dat"
     }
 
     /// The firmware recorded in a name made by `make`, or nil.
@@ -70,6 +70,9 @@ public enum BackupName {
         guard parts.count >= 4, parts[parts.count - 2].count == 10, parts[parts.count - 1].count == 6 else { return nil }
         return String(parts[parts.count - 3])
     }
+
+    /// Whether a name made by `make` says the recipes were edited.
+    public static func isEdited(_ fileName: String) -> Bool { fileName.contains(" Edited ") }
 
     private static func safe(_ s: String) -> String {
         String(s.map { $0 == " " || $0 == "/" || $0 == ":" ? "-" : $0 })

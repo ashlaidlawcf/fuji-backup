@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "FujiBackup",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS("27.0")],
     targets: [
         // Pure logic: PTP packets, device info, backup files. No camera needed, fully unit-tested.
         .target(name: "FujiBackupCore"),

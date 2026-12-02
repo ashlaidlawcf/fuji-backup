@@ -26,9 +26,9 @@ final class BackupLibrary {
     }
 
     @discardableResult
-    func save(_ backup: SettingsBackup, firmware: String) throws -> Item {
+    func save(_ backup: SettingsBackup, firmware: String, edited: Bool = false) throws -> Item {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let url = folder.appendingPathComponent(BackupName.make(model: backup.model, firmware: firmware, date: .now))
+        let url = folder.appendingPathComponent(BackupName.make(model: backup.model, firmware: firmware, date: .now, edited: edited))
         try backup.data.write(to: url, options: .withoutOverwriting)
         reload()
         return Self.item(url) ?? Item(url: url, date: .now, model: backup.model, firmware: firmware, size: backup.data.count)
